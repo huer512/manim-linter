@@ -1,0 +1,14 @@
+{
+  "manim.Text": {
+    "t2c": {
+      "deprecated_in": "0.19.0",
+      "note": "Prefer t2c map only when needed; behavior may vary by version."
+    }
+  },
+  "manim.Scene.play": {
+    "run_time": {
+      "introduced_in": "0.1.0",
+      "note": "Scene.play supports run_time in major CE versions."
+    }
+  }
+}

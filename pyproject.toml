@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manim-linter"
+version = "0.1.0"
+description = "Fast linter for Manim scripts without rendering."
+readme = "README.md"
+# Manim 依赖链（如 manimpango）在 Python 3.14 上常无法从源码构建；与官方 Manim CE 支持版本对齐见文档。
+requires-python = ">=3.10,<3.14"
+dependencies = ["pygls>=1.3.0"]
+
+# 安装 [dev] 请使用 Python 3.10–3.13（推荐 3.12），见 docs/troubleshooting.md。
+[project.optional-dependencies]
+dev = ["manim"]
+
+[project.scripts]
+manim-lint = "manim_linter.cli:main"
+manim-lint-lsp = "manim_linter.lsp.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
